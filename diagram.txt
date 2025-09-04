@@ -1,0 +1,14 @@
+sequenceDiagram
+Browser->>Browser: Write note text
+Browser->>Server: Submit note text as new_note
+
+activate Server
+Server-->>Server: process and add data from new_note to data.json
+Server-->>Browser: refresh the page
+deactivate Server
+
+Browser->>Server: GET data.json
+activate Server
+Server-->>Browser: sends data.json
+deactivate Server
+note left of Browser: the browser executes the javascript function that renders the notes

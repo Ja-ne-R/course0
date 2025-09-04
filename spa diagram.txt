@@ -1,0 +1,20 @@
+sequenceDiagram
+
+
+Browser->>Server: GET https://studies.cs.helsinki.fi/exampleapp/spa
+activate Server
+Server-->>Browser: HTML document
+deactivate Server
+
+
+Browser->>Server: GET https://studies.cs.helsinki.fi/exampleapp/main.css
+activate Server
+Server-->>Browser: CSS file
+deactivate Server
+
+Browser->>Server: GET https://studies.cs.helsinki.fi/exampleapp/spa.js
+activate Server
+Server-->>Browser: the JavaScript file
+deactivate Server
+
+note right of Browser: Browser starts executing the JavaScript code in spa.js, which fetches the JSON file from the Server
